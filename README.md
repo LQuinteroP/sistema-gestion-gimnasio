@@ -14,6 +14,7 @@ Base de datos relacional en **Microsoft SQL Server** (17 tablas, 16 relaciones, 
 | Ruta | Descripción |
 |---|---|
 | `Respaldo/gimnasio.bak` | Respaldo completo de la base de datos `gimnasio` (SQL Server 2022) |
+| `Respaldo/Gimnasio_SQLServer_ASPNET.zip` | Todo el proyecto en un solo archivo comprimido (código fuente, scripts y respaldo) |
 | `GimnasioWeb/BD/01_gimnasio_completo.sql` | Script que crea la base, las 17 tablas, los datos de prueba y los 25 procedimientos |
 | `GimnasioWeb/BD/02_consultas_y_pruebas.sql` | 25 consultas sencillas, 25 multitabla, reportes por intervalo y ejemplos de procedimientos |
 | `GimnasioWeb/` | Código fuente del sitio web ASP.NET (C#, .NET Framework 4.8) |
