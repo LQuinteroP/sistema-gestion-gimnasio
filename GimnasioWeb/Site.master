@@ -1,0 +1,25 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+  <meta charset="utf-8" />
+  <title>Gimnasio · <asp:ContentPlaceHolder ID="Titulo" runat="server" /></title>
+  <link href="~/Content/estilos.css" rel="stylesheet" runat="server" />
+</head>
+<body>
+  <form id="form1" runat="server">
+    <header class="barra">
+      <div class="marca">
+        <span class="logo">GYM</span>
+        <div><strong>Sistema de Gestión para un Gimnasio</strong><small>Base de datos: gimnasio · SQL Server</small></div>
+      </div>
+      <asp:HyperLink ID="lnkInicio" runat="server" NavigateUrl="~/Default.aspx" CssClass="inicio">&#8962; Regresar al inicio</asp:HyperLink>
+    </header>
+    <main class="contenido">
+      <h2 class="titulo-pagina"><asp:ContentPlaceHolder ID="TituloCuerpo" runat="server" /></h2>
+      <asp:ContentPlaceHolder ID="Contenido" runat="server" />
+    </main>
+    <footer class="pie">IPN · UPIICSA · Construcción de Bases de Datos · Equipo 3NV33</footer>
+  </form>
+</body>
+</html>

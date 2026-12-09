@@ -1,0 +1,36 @@
+SISTEMA DE GESTION PARA UN GIMNASIO - ASP.NET Web Forms (C#) + Microsoft SQL Server
+=====================================================================================
+
+Requisitos
+- SQL Server (Express o Developer) y SQL Server Management Studio (SSMS).
+- Visual Studio 2019/2022 con la carga de trabajo "Desarrollo de ASP.NET y web" (.NET Framework 4.8).
+- No hay que instalar paquetes NuGet: System.Data.SqlClient y el control Chart ya vienen en .NET Framework.
+
+1. Crear la base de datos (SSMS)
+   - Abra BD/01_gimnasio_completo.sql y presione F5 (Ejecutar).
+     Crea la base "gimnasio", las 17 tablas con sus 16 relaciones, los datos de prueba y los 25 procedimientos.
+     OJO: si la base gimnasio ya existe, la borra y la vuelve a crear.
+   - Opcional: BD/02_consultas_y_pruebas.sql tiene las 25 consultas sencillas, las 25 multitabla,
+     los reportes por intervalo de fechas y ejemplos de ejecucion de los procedimientos.
+
+2. Abrir el sitio (Visual Studio)
+   - Archivo > Abrir > Sitio web...  y elija la carpeta GimnasioWeb.
+   - En Web.config cambie Data Source por el mismo "Nombre del servidor" que usa en SSMS
+     (por ejemplo .\SQLEXPRESS  o  localhost  o  (localdb)\MSSQLLocalDB).
+   - Clic derecho en Default.aspx > Establecer como pagina de inicio.  F5 para ejecutar.
+
+3. Respaldo para la entrega
+   - En SSMS: clic derecho en la base gimnasio > Tareas > Copia de seguridad... (genera gimnasio.bak).
+
+Estructura
+- Default.aspx ............ pantalla de inicio con hipervinculos a todas las pantallas
+- Site.master ............. plantilla comun; el enlace "Regresar al inicio" aparece en todas las pantallas
+- App_Code/Db.cs .......... acceso a datos (SqlClient, consultas parametrizadas, llenado de DropDownList)
+- Reportes/Graficas.aspx .. intervalo de fechas (2 Calendar) + grafica de datos agrupados (control Chart)
+- Tablas/*.aspx ........... una pagina por tabla con las pantallas ?op=alta | cambio | consulta | baja
+- Content/estilos.css ..... diseno propio (paleta inspirada en SQL Server Management Studio)
+- BD/ ..................... scripts de SQL Server
+
+Tablas con borrado permitido: sala, entrenador, clase, horario_clase, reservacion, ejercicio, rutina, rutina_ejercicio.
+Tablas sin borrado (baja logica o registro historico): sucursal, empleado, equipo, mantenimiento_equipo,
+socio, tipo_membresia, membresia, pago, asistencia.
